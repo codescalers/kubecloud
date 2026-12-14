@@ -595,7 +595,7 @@ func queryParamsToStruct(query url.Values, result interface{}) error {
 			}
 			value.Set(slice)
 
-		case reflect.Ptr:
+		case reflect.Pointer:
 			ptr := reflect.New(value.Type().Elem())
 			if err := setValueFromString(ptr.Elem(), paramValues[0]); err != nil {
 				return err
