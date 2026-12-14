@@ -211,5 +211,5 @@ func (c *KYCClient) IsValidSponsor(ctx context.Context, sponsorAddress string) (
 		return false, err
 	}
 
-	return result.Result.Status == "VERIFIED" && result.Result.IdenfyRef != "", nil
+	return result.Result.Status == "VERIFIED", nil
 }
