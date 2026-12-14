@@ -190,8 +190,8 @@ func TestIsValidSponsor(t *testing.T) {
 			responseBody: `{"result":{"status":"VERIFIED","idenfyRef":""}}`,
 			statusCode:   http.StatusOK,
 			expectErr:    false,
-			expectValid:  false,
-			description:  "verified user but missing idenfyRef",
+			expectValid:  true,
+			description:  "verified user without idenfyRef, as returned when KYC verification is disabled",
 		},
 		{
 			name:         "unverified_user",
